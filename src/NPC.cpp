@@ -1,5 +1,6 @@
 #include "../include/NPC.hpp"
 #include <cmath>
+#include <iostream>
 
 NPC::NPC(NPC_Type type, size_t pos_X, size_t pos_Y) : type_(type), x_(pos_X), y_(pos_Y) {}
 
@@ -8,7 +9,11 @@ NPC::NPC(NPC_Type type, std::istream& input) : type_(type) {
 }
 
 bool NPC::is_close(std::shared_ptr<NPC> other, size_t max_distance) {
-    return std::pow(this->x_ - other->x_, 2) + std::pow(this->y_ - other->y_, 2) < std::pow(max_distance, 2);
+    return std::pow((double)this->x_ - (double)other->x_, 2)
+           +
+           std::pow((double)this->y_ - (double)other->y_, 2)
+           <=
+           std::pow(max_distance, 2);
 }
 
 void NPC::kill() { this->isDead_ = true; }

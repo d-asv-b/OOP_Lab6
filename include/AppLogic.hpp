@@ -13,7 +13,7 @@
 #include <filesystem>
 #include <algorithm>
 
-enum class Action {
+enum struct Action {
     Exit,
     GenerateRandom,
     LoadFromFile,
