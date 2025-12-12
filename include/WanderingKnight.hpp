@@ -5,14 +5,20 @@
 
 #include "NPC.hpp"
 
+// Princess         - peace
+// Dragon           - kill
+// Wandering Knight - peace
 class WanderingKnight : public NPC {
 public:
     WanderingKnight(size_t, size_t);
-    WanderingKnight(std::istream);
+    WanderingKnight(std::istream&);
 
     virtual void print() const override;
     virtual std::string info() const override;
-    virtual void save(std::ostream) const override;
 
-    friend std::ostream& operator<<(std::ostream, WanderingKnight&);
+    virtual FightOutcome accept(std::shared_ptr<NPC>) override;
+
+    virtual FightOutcome fight(std::shared_ptr<WanderingKnight>) override;
+    virtual FightOutcome fight(std::shared_ptr<Princess>) override;
+    virtual FightOutcome fight(std::shared_ptr<Dragon>) override;
 };

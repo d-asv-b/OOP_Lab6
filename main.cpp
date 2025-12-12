@@ -1,88 +1,20 @@
 #include "include/NPC.hpp"
+#include "include/NPCFactory.hpp"
+#include "include/AppLogic.hpp"
 
-#include <cstddef>
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
-#include <memory>
-#include <vector>
-#include <random>
-#include <filesystem>
-
+#define MIN_CHARACTER_COUNT 10
 #define MAX_CHARACTERS_COUNT 100
 #define MAX_MAP_SIZE 500
-
-enum class Action {
-    Exit,
-    GenerateRandom,
-    LoadFromFile,
-    SaveToFile,
-    StartSimulation
-};
-
-void printGreetings() {
-    std::cout << "-------------------------------------------------------------------------\n" <<
-                 "|                                                                       |\n" <<
-                 "|                                                                       |\n" <<
-                 "|                                                                       |\n" <<
-                 "-------------------------------------------------------------------------\n\n";
-}
-
-std::string validPathInputLogic() {
-    std::string path;
-                
-    std::cout << "Пожалуйста, введите путь к файлу:\n\t";
-    std::cin >> path;
-
-    while (!std::filesystem::is_regular_file(path)) {
-        std::cout << "Путь указывает не на файл!";
-        std::cout << "Пожалуйста, введите путь к файлу:\n\t";
-        std::cin >> path;
-    }
-
-    return path;
-}
-
-std::vector<std::shared_ptr<NPC[]>>& loadFromFileLogic() {
-    std::string inputFilePath = validPathInputLogic();
-    std::vector<std::shared_ptr<NPC[]>> loadedCharacters;
-
-    std::ifstream is(inputFilePath);
-    if (is.is_open() && is.good()) {
-        size_t count;
-        is >> count;
-
-        for (size_t i = 0; i < count && i < MAX_CHARACTERS_COUNT; ++i) {
-
-        }
-
-        is.close();
-    }
-
-    return loadedCharacters;
-}
-
-void saveToFileLogic() {
-
-}
+#define FIGHT_DISTANCE 100
 
 int main() {
     std::vector<std::shared_ptr<NPC>> characters;
 
     int choice;
     while (true) {
-        printGreetings();
-
-        std::cout << "======= Пожалуйста, выберите действие из списка: ======\n" << \
-                 "\t1) Сгенерировать случайных NPC;\n" <<
-                 "\t2) Загрузить данные из файла;\n" <<
-                 "\t3) Сохранить данные в файл;\n" <<
-                 "\t4) Запустить симуляцию;\n" <<
-                 "\t0) Выйти из симулятора.\n\n" <<
-                 "\tВаш выбор: ";
+        printGreeting();
 
         std::cin >> choice;
-
         std::cout << "\n";
 
         switch ((Action)choice) {
@@ -91,26 +23,33 @@ int main() {
                 return 0;
             };
             case Action::GenerateRandom: {
-                for (size_t i = 0; i < MAX_CHARACTERS_COUNT; ++i) {
-
-                }
+                characters = genRandomNPCs(MIN_CHARACTER_COUNT, MAX_CHARACTERS_COUNT, MAX_MAP_SIZE);
+                break;
             };
             case Action::LoadFromFile: {
-                
+                characters = loadFromFileLogic(MAX_CHARACTERS_COUNT);
+                break;
             };
             case Action::SaveToFile: {
-                std::string outputFilePath = validPathInputLogic();
+                saveToFileLogic(characters, MAX_CHARACTERS_COUNT);
+                break;
             };
             case Action::StartSimulation: {
-
+                simulationLogic(characters, FIGHT_DISTANCE);
+                break;
             };
             default: {
-                std::cout << "Такой команды не существует! Пожалуйства, введите снова.\n\n";
+                std::cout << "\tТакой команды не существует! Пожалуйства, введите снова.\n\n";
+                break;
             };
         }
 
-        std::cin.seekg(0);
-        std::cin.clear();
+        std::cout << "\n\tНажмите Enter для продолжения...";
+
+        std::cin.ignore(1'000'000, '\n');
+        std::cin.get();
+
+        std::cout << "\e[1;1H\e[2J" << "\n";
     }
 
     return 0;

@@ -2,10 +2,13 @@
 
 #include <cstddef>
 #include <istream>
-#include <ostream>
+#include <memory>
 
 #include "NPC.hpp"
 
+// Princess         - kill
+// Dragon           - peace
+// Wandering Knight - death
 class Dragon : public NPC {
 public:
     Dragon(size_t, size_t);
@@ -13,7 +16,10 @@ public:
 
     virtual void print() const override;
     virtual std::string info() const override;
-    virtual void save(std::ostream) const override;
 
-    friend std::ostream& operator<<(std::ostream, Dragon&);
+    virtual FightOutcome accept(std::shared_ptr<NPC>) override;
+
+    virtual FightOutcome fight(std::shared_ptr<WanderingKnight>) override;
+    virtual FightOutcome fight(std::shared_ptr<Princess>) override;
+    virtual FightOutcome fight(std::shared_ptr<Dragon>) override;
 };
