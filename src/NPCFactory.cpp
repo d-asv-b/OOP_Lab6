@@ -41,6 +41,7 @@ std::shared_ptr<NPC> NPCFactory::createNPC(std::istream& input) {
 
     if (result) {
         result->subscribe(TextObserver::get());
+        result->subscribe(FileObserver::get());
     }
 
     return result;
@@ -70,6 +71,7 @@ std::shared_ptr<NPC> NPCFactory::createNPC(NPC_Type type, size_t position_X, siz
 
     if (result) {
         result->subscribe(TextObserver::get());
+        result->subscribe(FileObserver::get());
     }
     
     return result;
