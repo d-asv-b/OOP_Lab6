@@ -11,21 +11,21 @@ public:
     virtual void on_fight(const std::shared_ptr<NPC>, const std::shared_ptr<NPC>, FightOutcome) = 0;
 };
 
-class TextObserver : public IFightObserver {
+class FightTextObserver : public IFightObserver {
 public:
-    TextObserver() = default;
+    FightTextObserver() = default;
 
     static std::shared_ptr<IFightObserver> get();
 
     virtual void on_fight(const std::shared_ptr<NPC>, const std::shared_ptr<NPC>, FightOutcome) override;
 };
 
-class FileObserver : public IFightObserver {
+class FightFileObserver : public IFightObserver {
 private:
     std::ofstream out;
 public:
-    FileObserver();
-    ~FileObserver();
+    FightFileObserver();
+    ~FightFileObserver();
 
     static std::shared_ptr<IFightObserver> get();
 

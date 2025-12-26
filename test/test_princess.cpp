@@ -86,7 +86,7 @@ TEST_F(PrincessTest, PrincessAcceptFight) {
 // Test subscription to observers
 TEST_F(PrincessTest, PrincessNotification) {
     // Princess should be able to subscribe to observers
-    auto observer = TextObserver::get();
+    auto observer = FightTextObserver::get();
     princess->subscribe(observer);
     // After subscription, princess should be trackable
     EXPECT_FALSE(princess->is_dead());
